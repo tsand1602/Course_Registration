@@ -1,29 +1,5 @@
 import mysql.connector
 
-class Student:
-    def __init__(self, student_id, name, year, cgpa, completed_courses, completed_credits=0):
-        self.student_id = student_id
-        self.name = name
-        self.year = year
-        self.cgpa = cgpa
-        self.completed_credits = completed_credits
-        self.completed_courses = set(completed_courses)
-        self.enrolled_courses = set()
-
-    def find_course(self, course_code):
-        return course_code in self.completed_courses or course_code in self.enrolled_courses
-
-class Course:
-    def __init__(self, code, name, credits, capacity, time_slot, prerequisites):
-        self.code = code
-        self.name = name
-        self.credits = credits
-        self.capacity = capacity
-        self.time_slot = time_slot
-        self.prerequisites = set(prerequisites)
-        self.enrolled_students = []
-        self.waitlist = []
-
 class Administration:
     def __init__(self):
         self.db = mysql.connector.connect(
